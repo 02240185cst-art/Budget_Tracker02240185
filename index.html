@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SmartSpend — Budget Tracker</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<header class="hd">
+  <div style="display:flex;align-items:center">
+    <span class="logo">💰 SmartSpend</span>
+    <span class="tag">Personal Budget Tracker</span>
+  </div>
+  <button class="icon-btn" id="darkBtn" title="Toggle Dark Mode">🌙</button>
+</header>
+
+<main>
+
+  <!-- Summary -->
+  <section class="cards">
+    <div class="card inc"><p class="card-lbl">Total Income</p><p class="card-amt" id="totalIncome">Nu. 0.00</p><span class="card-ico">📈</span></div>
+    <div class="card exp"><p class="card-lbl">Total Expenses</p><p class="card-amt" id="totalExpenses">Nu. 0.00</p><span class="card-ico">📉</span></div>
+    <div class="card bal" id="balCard"><p class="card-lbl">Balance</p><p class="card-amt" id="balance">Nu. 0.00</p><span class="card-ico">🏦</span></div>
+  </section>
+
+  <!-- Budget -->
+  <section class="box">
+    <div class="budget-row">
+      <label>Monthly Budget (Nu.):</label>
+      <input type="number" id="budgetInput" placeholder="e.g. 10000" min="0" style="width:140px"/>
+      <button class="btn btn-p" id="setBudgetBtn">Set Budget</button>
+    </div>
+    <div class="prog-wrap">
+      <div class="prog-track"><div class="prog-fill" id="progBar"></div></div>
+      <span class="prog-lbl" id="progLbl">0% of budget used</span>
+    </div>
+    <p class="warn hidden" id="budgetWarn">⚠️ Budget Exceeded! You have overspent your monthly budget.</p>
+  </section>
+
+  <!-- Add Transaction -->
+  <section class="box">
+    <h2 class="sec-title">Add Transaction</h2>
+    <div class="form-grid">
+      <div class="fg">
+        <label>Title</label>
+        <input type="text" id="txTitle" placeholder="e.g. Lunch, Salary..."/>
+        <span class="errmsg" id="titleErr"></span>
+      </div>
+      <div class="fg">
+        <label>Amount (Nu.)</label>
+        <input type="number" id="txAmount" placeholder="e.g. 500" min="0"/>
+        <span class="errmsg" id="amountErr"></span>
+      </div>
+      <div class="fg">
+        <label>Type</label>
+        <select id="txType"><option value="income">Income</option><option value="expense">Expense</option></select>
+      </div>
+      <div class="fg">
+        <label>Category</label>
+        <select id="txCat">
+          <option>General</option><option>Food</option><option>Transport</option>
+          <option>Shopping</option><option>Bills</option><option>Entertainment</option>
+          <option>Education</option><option>Salary</option><option>Health</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn btn-p btn-wide" id="addBtn">+ Add Transaction</button>
+  </section>
+
+  <!-- History -->
+  <section class="box">
+    <h2 class="sec-title">Transaction History</h2>
+    <div class="frow">
+      <input type="text" id="search" placeholder="🔍 Search..."/>
+      <select id="filterCat">
+        <option value="All">All Categories</option>
+        <option>General</option><option>Food</option><option>Transport</option>
+        <option>Shopping</option><option>Bills</option><option>Entertainment</option>
+        <option>Education</option><option>Salary</option><option>Health</option>
+      </select>
+      <select id="sortSel">
+        <option value="newest">Newest First</option><option value="oldest">Oldest First</option>
+        <option value="highest">Highest Amount</option><option value="lowest">Lowest Amount</option>
+      </select>
+      <button class="btn btn-s" id="exportBtn">📥 Export CSV</button>
+    </div>
+    <ul class="tx-list" id="txList"></ul>
+    <p class="empty" id="emptyMsg">No transactions yet. Add one above!</p>
+  </section>
+
+</main>
+
+<footer><p>SmartSpend © 2025 — HTML · CSS · JS · Node.js</p></footer>
+
+<script src="app.js"></script>
+</body>
+</html>

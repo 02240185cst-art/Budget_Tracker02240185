@@ -1,0 +1,15 @@
+{
+  "name": "smartspend",
+  "version": "1.0.0",
+  "description": "SmartSpend Budget Tracker",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "express": "^4.22.2",
+    "mysql2": "^3.22.4",
+    "sql.js": "^1.12.0"
+  }
+}
